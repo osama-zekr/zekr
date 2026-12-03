@@ -1,4 +1,4 @@
-const SHELL = 'zekr-shell-v1';
+const SHELL = 'zekr-shell-v2';
 const DATA = 'zekr-data-v1';
 
 self.addEventListener('install', (event) => {
@@ -40,15 +40,19 @@ self.addEventListener('fetch', (event) => {
 
     if (url.origin !== self.location.origin) return;
 
-    if (request.mode === 'navigate') {
+    const fresh = /\.(js|css|html|webmanifest)$/.test(url.pathname) || request.mode === 'navigate';
+
+    if (fresh) {
         event.respondWith(
             fetch(request)
                 .then((response) => {
                     const copy = response.clone();
-                    caches.open(SHELL).then((cache) => cache.put('./index.html', copy)).catch(() => undefined);
+                    caches.open(SHELL).then((cache) => cache.put(request, copy)).catch(() => undefined);
                     return response;
                 })
-                .catch(() => caches.match('./index.html').then((hit) => hit || caches.match('./')))
+                .catch(() =>
+                    caches.match(request).then((hit) => hit || (request.mode === 'navigate' ? caches.match('./index.html') : undefined))
+                )
         );
         return;
     }
