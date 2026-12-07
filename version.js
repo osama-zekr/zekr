@@ -1,6 +1,1 @@
-window.ZEKR_VERSION = {
- versionName: "3.6.1",
- versionCode: 27,
- url: "https://github.com/osama-zekr/zekr/releases/tag/v3.6.1",
- notes: "أيقونة جديدة للتطبيق + لوجو في الهيدر"
-};
+window.ZEKR_VERSION = { versionName: '3.6.2', versionCode: 28, url: 'https://github.com/osama-zekr/zekr/releases/tag/v3.6.2', notes: 'إصلاح البسملة في شاشة المصحف + شيل حرف مخفي من أول آية في الفاتحة' };
