@@ -1,1 +1,1 @@
-window.ZEKR_VERSION = { versionName: '3.6.3', versionCode: 29, url: 'https://github.com/osama-zekr/zekr/releases/tag/v3.6.3', notes: 'الأذان في وقته: إذن المنبهات الدقيقة + تنبيه لو الإشعارات أو توفير البطارية مقفولين' };
+window.ZEKR_VERSION = { versionName: '3.6.3', versionCode: 29, url: 'https://osama-zekr.github.io/zekr/zekr.apk', notes: 'الأذان في وقته: إذن المنبهات الدقيقة + تنبيه لو الإشعارات أو توفير البطارية مقفولين' };
