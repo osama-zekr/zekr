@@ -1,1 +1,1 @@
-window.ZEKR_VERSION = { versionName: '3.6.2', versionCode: 28, url: 'https://github.com/osama-zekr/zekr/releases/tag/v3.6.2', notes: 'إصلاح البسملة في شاشة المصحف + شيل حرف مخفي من أول آية في الفاتحة' };
+window.ZEKR_VERSION = { versionName: '3.6.3', versionCode: 29, url: 'https://github.com/osama-zekr/zekr/releases/tag/v3.6.3', notes: 'الأذان في وقته: إذن المنبهات الدقيقة + تنبيه لو الإشعارات أو توفير البطارية مقفولين' };
