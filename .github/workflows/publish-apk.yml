@@ -1,0 +1,21 @@
+name: publish-apk
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch APK from the latest release
+        run: |
+          curl -sSL -o zekr.apk https://github.com/osama-zekr/zekr/releases/latest/download/zekr.apk
+          ls -l zekr.apk
+          sha256sum zekr.apk
+      - name: Commit zekr.apk to the repo root
+        run: |
+          git config user.name "zekr-bot"
+          git config user.email "zekr-bot@users.noreply.github.com"
+          git add -f zekr.apk
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "Publish zekr.apk for Pages" && git push; fi
