@@ -49,7 +49,7 @@ footer{padding:22px 0 40px;text-align:center;font-size:12px;color:#6b857e}
     <a class="btn btn-main" href="https://github.com/osama-zekr/zekr/releases/latest/download/zekr.apk">تحميل التطبيق (APK)</a>
     <a class="btn btn-ghost" href="https://osama-zekr.github.io/zekr/">افتح التطبيق في المتصفح</a>
   </div>
-  <div class="meta">الإصدار 3.4.6 · أندرويد 7 وأحدث · حجم 1.1 ميجا · توقيع مطابق لنسخة 3.2 · الزر بينزّل دايمًا آخر إصدار</div>
+  <div class="meta">الإصدار <span id="ver">آخر إصدار</span> · أندرويد 7 وأحدث · حجم <span id="size">—</span> ميجا · توقيع مطابق لنسخة 3.2 · الزر بينزّل دايمًا آخر إصدار</div>
 </div></header>
 
 <div class="wrap">
@@ -85,4 +85,25 @@ footer{padding:22px 0 40px;text-align:center;font-size:12px;color:#6b857e}
 </section>
 </div>
 <footer>ذكّر — أذكار ومواقيت وقرآن · النصوص من مصادر مفتوحة وموثّقة (quran.com · hadith-api · aladhan)</footer>
+<script>
+(function () {
+  var API = 'https://api.github.com/repos/osama-zekr/zekr/releases/latest';
+  function setText(id, t) { var e = document.getElementById(id); if (e && t) e.textContent = t; }
+  function fill(j) {
+    if (!j) return;
+    var tag = (j.tag_name || '').replace(/^[vV]/, '');
+    if (tag) setText('ver', tag);
+    var a = (j.assets || []).filter(function (x) { return /\.apk$/i.test(x.name || ''); })[0];
+    if (a && a.size) setText('size', (a.size / 1048576).toFixed(1));
+    if (a && a.browser_download_url) {
+      var b = document.querySelector('a.btn-main');
+      if (b) b.setAttribute('href', a.browser_download_url);
+    }
+  }
+  fetch(API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(fill)
+    .catch(function () {});
+})();
+</script>
 </body></html>
