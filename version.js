@@ -1,6 +1,6 @@
 window.ZEKR_VERSION = {
-  versionName: "3.4.9",
-  versionCode: 24,
-  url: "https://github.com/osama-zekr/zekr/releases/tag/v3.4.9",
-  notes: "بناء تشخيصي لفحص التحديثات"
+  versionName: "3.5.0",
+  versionCode: 25,
+  url: "https://github.com/osama-zekr/zekr/releases/tag/v3.5.0",
+  notes: "أرقام عربية في كل الشاشات + عنوان فحص إضافي"
 };
