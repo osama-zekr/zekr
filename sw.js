@@ -1,4 +1,4 @@
-const SHELL = 'zekr-shell-v2';
+const SHELL = 'zekr-shell-v3';
 const DATA = 'zekr-data-v1';
 
 self.addEventListener('install', (event) => {
